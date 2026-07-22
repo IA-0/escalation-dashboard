@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escalation Dashboard — Roma AI</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://unpkg.com/htmx.org@1.9.12" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <h1>Roma AI</h1>
+    <span class="subtitle">Escalation Dashboard</span>
+  </div>
+  <div class="header-meta">
+    <span id="pending-count" class="header-pending">
+      {{ pending_count }} pendiente{{ "s" if pending_count != 1 else "" }}
+    </span>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button
+      id="tab-pending"
+      class="tab active"
+      hx-get="/partials/rows?status=pending"
+      hx-target="#table-body"
+      hx-swap="innerHTML"
+      onclick="setTab('pending')">
+      Pendientes
+      <span id="tab-pending-count" class="count">{{ pending_count }}</span>
+    </button>
+    <button
+      id="tab-resolved"
+      class="tab"
+      hx-get="/partials/rows?status=resolved"
+      hx-target="#table-body"
+      hx-swap="innerHTML"
+      onclick="setTab('resolved')">
+      Resueltas
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width:150px">
+        <col style="width:130px">
+        <col>
+        <col style="width:175px">
+        <col style="width:100px">
+        <col style="width:130px">
+        <col style="width:170px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Número</th>
+          <th>Último mensaje</th>
+          <th>Motivo</th>
+          <th>Estado</th>
+          <th>Hora</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        {% include "partials/rows.html" %}
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+function setTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+}
+</script>
+
+</body>
+</html>

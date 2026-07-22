@@ -1,0 +1,8 @@
+{# Main swap: replaces the <tr> targeted by hx-target on the button #}
+{% include "partials/row.html" %}
+
+{# OOB swap: header counter #}
+<span id="pending-count" class="header-pending" hx-swap-oob="true">{{ pending_count }} pendiente{{ "s" if pending_count != 1 else "" }}</span>
+
+{# OOB swap: tab badge #}
+<span id="tab-pending-count" class="count" hx-swap-oob="true">{{ pending_count }}</span>

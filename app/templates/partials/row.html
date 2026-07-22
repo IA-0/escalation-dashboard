@@ -1,0 +1,23 @@
+<tr id="row-{{ e.id }}" class="{{ e.status }}">
+  <td class="col-name">{{ e.contact_name }}</td>
+  <td class="col-number">
+    <span class="wa-dot"></span>{{ e.contact_number }}
+  </td>
+  <td class="col-message" title="{{ e.last_message }}">{{ e.last_message }}</td>
+  <td><span class="motivo motivo--{{ e.escalation_reason | slugify }}">{{ e.escalation_reason }}</span></td>
+  <td><span class="badge {{ e.status }}">{{ "Pendiente" if e.status == "pending" else "Resuelta" }}</span></td>
+  <td class="col-time">{{ e.created_at[:16] }}</td>
+  <td class="col-action">
+    {% if e.status == "pending" %}
+    <button
+      class="btn-resolve"
+      hx-post="/api/escalations/{{ e.id }}/resolve"
+      hx-target="#row-{{ e.id }}"
+      hx-swap="outerHTML settle:350ms">
+      Marcar como resuelto
+    </button>
+    {% else %}
+    <span class="resolved-marker">✓ Resuelta</span>
+    {% endif %}
+  </td>
+</tr>

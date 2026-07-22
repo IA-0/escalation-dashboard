@@ -1,0 +1,252 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  background: #f1f5f9;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+header {
+  background: #1e1b4b;
+  color: #fff;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.header-brand h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.header-brand .subtitle {
+  font-size: 13px;
+  color: #a5b4fc;
+}
+
+.header-pending {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fcd34d;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.2px;
+  transition: all 0.3s ease;
+}
+
+/* ── Main container ──────────────────────────────────────── */
+main {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+/* ── Tabs ────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.15s;
+}
+.tab:hover { color: #4f46e5; }
+.tab.active { color: #4f46e5; border-bottom-color: #4f46e5; }
+
+.count {
+  background: #e0e7ff;
+  color: #4338ca;
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.tab.active .count { background: #4f46e5; color: #fff; }
+
+/* ── Table card ──────────────────────────────────────────── */
+.table-wrap {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead { background: #f8fafc; }
+th {
+  text-align: left;
+  padding: 11px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+
+/* Pending row: amber left accent */
+tr.pending td:first-child {
+  border-left: 3px solid #f59e0b;
+  padding-left: 13px;
+}
+tr.pending:hover td { background: #fffbeb; }
+
+/* Resolved row */
+tr.resolved td { color: #94a3b8; }
+tr.resolved td:first-child { border-left: 3px solid #e2e8f0; padding-left: 13px; }
+tr.resolved:hover td { background: #f8fafc; }
+
+/* ── Column helpers ──────────────────────────────────────── */
+.col-name {
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+}
+tr.resolved .col-name { font-weight: 400; }
+
+.col-number {
+  white-space: nowrap;
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 13px;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wa-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+  flex-shrink: 0;
+}
+tr.resolved .wa-dot { background: #cbd5e1; }
+
+.col-message {
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #475569;
+  font-size: 13px;
+}
+tr.resolved .col-message { color: #94a3b8; }
+
+.col-time {
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.col-action { white-space: nowrap; }
+
+/* ── Motivo chips ────────────────────────────────────────── */
+.motivo {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+.motivo--cliente-enojado               { background: #fee2e2; color: #991b1b; }
+.motivo--pedido-de-reembolso           { background: #fef3c7; color: #92400e; }
+.motivo--consulta-tecnica-compleja     { background: #ede9fe; color: #5b21b6; }
+.motivo--pregunta-fuera-de-alcance-del-bot { background: #dbeafe; color: #1e40af; }
+
+tr.resolved .motivo {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+/* ── Status badges ───────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.pending  { background: #fef3c7; color: #92400e; }
+.badge.resolved { background: #d1fae5; color: #065f46; }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn-resolve {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s, transform 0.1s;
+}
+.btn-resolve:hover  { background: #4338ca; }
+.btn-resolve:active { transform: scale(0.97); }
+.btn-resolve.htmx-request {
+  opacity: 0.55;
+  pointer-events: none;
+  cursor: default;
+}
+
+.resolved-marker {
+  font-size: 12px;
+  color: #10b981;
+  font-weight: 600;
+}
+
+/* ── Empty state ─────────────────────────────────────────── */
+.empty-row td {
+  text-align: center;
+  padding: 48px;
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+/* ── HTMX settling green flash on resolve ────────────────── */
+tr.htmx-settling td { background: #f0fdf4 !important; }
+tr.resolved.htmx-settling td { background: #f0fdf4 !important; }
